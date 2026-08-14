@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWR Monitor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 6px 10px;
+      color: var(--tx5dr-text, #1a1a1a);
+      background: var(--tx5dr-bg, transparent);
+      font-size: 12px;
+    }
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .swr-block {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .swr-label {
+      font-size: 10px;
+      opacity: 0.6;
+      font-weight: 500;
+    }
+    .swr-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      transition: color 0.2s;
+      min-width: 36px;
+    }
+    .swr-value.normal { color: #16a34a; }
+    .swr-value.warning { color: #ea580c; }
+    .swr-value.stopped { color: #dc2626; }
+    .swr-value.unknown { color: #6b7280; }
+    .bar {
+      flex: 1;
+      min-width: 40px;
+      height: 4px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s, background 0.3s;
+      background: #16a34a;
+    }
+    .bar-fill.warning { background: #ea580c; }
+    .bar-fill.stopped { background: #dc2626; }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .pill.tx { background: #3b82f6; color: #fff; }
+    .pill.rx { background: rgba(0,0,0,0.08); }
+    .pill.stopped { background: #dc2626; color: #fff; }
+    .pill.warning { background: #ea580c; color: #fff; }
+    .error {
+      font-size: 10px;
+      color: #dc2626;
+      margin-top: 4px;
+      word-break: break-all;
+      display: none;
+    }
+    .error.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="swr-block">
+      <span class="swr-label">SWR</span>
+      <span class="swr-value unknown" id="swr-value">-</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="swr-bar"></div></div>
+    <div class="meta">
+      <span id="threshold-text">≤2.0</span>
+      <span class="pill rx" id="tx-pill">RX</span>
+    </div>
+  </div>
+  <div class="error" id="error"></div>
+
+  <script src="./swr-monitor.js"></script>
+</body>
+</html>

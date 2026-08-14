@@ -1,0 +1,53 @@
+{
+  "name": "tx5dr-plugin-high-swr-protection",
+  "version": "1.6.1",
+  "private": true,
+  "type": "module",
+  "description": "High SWR protection plugin for TX-5DR - auto-stop transmission when SWR exceeds threshold, with webhook notifications",
+  "main": "src/plugin.js",
+  "author": "BG5FRH",
+  "license": "MIT",
+  "scripts": {
+    "build": "node -e \"console.log('no build needed')\""
+  },
+  "tx5drPlugin": {
+    "pluginName": "high-swr-protection",
+    "title": "High SWR Protection",
+    "description": "Auto-stop transmission when SWR exceeds threshold, with webhook notifications. Uses an iframe WebSocket bridge to read SWR meter data.",
+    "minHostVersion": "1.7.11",
+    "author": "BG5FRH",
+    "license": "MIT",
+    "repository": "https://github.com/AisukaYuki/tx-5dr-high-swr-protection",
+    "categories": [
+      "safety",
+      "protection"
+    ],
+    "keywords": [
+      "swr",
+      "vswr",
+      "protection",
+      "auto-stop",
+      "webhook",
+      "iframe"
+    ],
+    "entry": "src/plugin.js",
+    "include": [
+      {
+        "from": "src/plugin.js",
+        "to": "plugin.js"
+      },
+      {
+        "from": "src/locales",
+        "to": "locales"
+      },
+      {
+        "from": "src/ui",
+        "to": "ui"
+      },
+      {
+        "from": "README.md",
+        "to": "README.md"
+      }
+    ]
+  }
+}
